@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;padding:24px 16px;background:#101b22;color:#f9eed6;font:16px/1.5 system-ui;--gold:#edc888}header,summary,nav,.stats,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font:bold 12px Georgia;letter-spacing:2px;color:var(--gold)}select,button{font:inherit;color:inherit;cursor:pointer;background:#23333d;border:1px solid #ffffff30;border-radius:10px;padding:11px}select{font:15px system-ui}article{margin:22px 0;background:linear-gradient(125deg,var(--c),#172832);border:1px solid #edc88866;border-radius:18px;padding:20px;position:relative;overflow:hidden}svg{position:absolute;width:135px;right:-6px;top:-7px;color:var(--gold);opacity:.69}h1,h2,h3{font:normal 40px Georgia;margin:0 0 6px}h2{font-size:26px;margin:24px 0 12px}h3{font-size:21px;color:var(--gold);margin-top:22px}small,footer{font-size:13px;color:#cfdbda}.stats{margin-top:24px;text-align:center;border-top:1px solid #ffffff33;padding-top:12px}.stats div,nav button{flex:1}.stats b{display:block;font:22px Georgia}nav{background:#101b22;position:sticky;top:0;padding:8px 0;z-index:2}nav button{font-weight:600}button.active{background:var(--gold);color:#18242c}details,.row{background:#1b2b35;margin:8px 0;border-radius:12px;border:1px solid #ffffff17}summary,.row{padding:15px;cursor:pointer;font-weight:600}summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:var(--gold)}details[open] summary:after{content:'−'}summary span{margin-left:auto;color:var(--gold);font-size:14px;text-align:right}details p{margin:0;padding:0 16px 17px;color:#dce7e7}aside{border-left:3px solid var(--gold);padding:10px 15px;background:#edc8880d;margin:12px 0}footer{margin:30px 0}a{color:var(--gold)}.row button{min-width:44px}.row b{margin-left:auto}label{display:block;padding:9px}input{accent-color:#edc888;width:18px;height:18px;vertical-align:middle}
 .scene small,.scene strong{color:var(--gold);font-size:13px}.scene p{margin:0 15px;padding:13px 0;border-top:1px solid #ffffff18}.scene[open]{border:1px solid #edc88866}nav button{padding:12px 3px;font-size:clamp(13px,4vw,16px)}nav button.active{box-shadow:inset 0 -3px #be9356}input[type=search],textarea{width:100%;height:auto;background:#0d171d;border:1px solid #536571;border-radius:10px;font:inherit;color:inherit;padding:12px;margin:10px 0}textarea{min-height:145px}table{width:100%;text-align:center;border-collapse:collapse;font-size:15px}th,td{padding:9px 2px;border-bottom:1px solid #ffffff22}th:first-child,td:first-child{text-align:left}th,b{color:var(--gold)}article{margin:15px 0 0;--c:#593640}h1{font-size:32px}summary span{font-size:12px}summary{font-size:15px}label:has(:checked){color:#9eafae;text-decoration:line-through}button{font-size:14px}nav{gap:4px}small{display:block}input[type=checkbox]{margin-right:8px}a{display:inline-block;margin:6px}
-.dc td,.dc th{text-align:left;padding:9px 5px;vertical-align:top;font-size:14px}.dc td:first-child{width:36px}.dc td:nth-child(2){width:26%}.dc tr:nth-child(even){background:#ffffff08}</style></head><body>
+.dc td,.dc th{text-align:left;padding:9px 5px;vertical-align:top;font-size:14px}.dc td:first-child{width:36px}.dc td:nth-child(2){width:26%}.dc tr:nth-child(even){background:#ffffff08}#sky .hour{font:36px Georgia;color:#edc888}#sky .tide{font-size:20px}#sky .next,#sky .phase{font-size:14px;color:#d0dfdf}#islandClock button:disabled{opacity:.5}#sunTable table{table-layout:fixed;margin-bottom:12px}#sunTable td,#sunTable th{font-size:clamp(11px,2.7vw,14px);overflow-wrap:anywhere;padding:8px 3px}#sunTable .current{background:#edc888;color:#142630;font-weight:bold}#sunTable h3{margin:0 12px 10px}</style></head><body>
 <header>✧ ISLA DE LOS DRAGONES <small>SOLO DM</small></header>
 <article><h1>Pantalla del máster</h1><small>Nivel 1 · Caja 2022 y Elowen (Vida 2014) · Sorpresa y caídas al agua de 2024</small>
 <table><tr><th>PJ</th><th>CA</th><th>PG máx.</th><th>Pasiva</th><th>Inic.</th></tr>
@@ -10,6 +10,207 @@
 <tr><td>Paladín</td><td>18</td><td>12</td><td>11</td><td>−1</td></tr>
 <tr><td>Elowen</td><td>16</td><td>9</td><td>14</td><td>+3</td></tr>
 <tr><td>Guerrero</td><td>14</td><td>12</td><td>13</td><td>+3</td></tr></table></article>
+<section id="islandClock" style="border:1px solid #edc88855;border-radius:15px;padding:14px;margin-top:12px;background:#192e39">
+<div id="sky" aria-live="polite"></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"><button onclick="island.shift(-1)">−</button><select id="interval" aria-label="Intervalo de tiempo" style="flex:1;min-width:120px"><option value="6">Ronda · 6 s</option><option value="60">1 min</option><option value="300">5 min</option><option selected value="600">10 min</option><option value="1800">30 min</option><option value="3600">1 hora</option><option value="28800">8 horas</option></select><button onclick="island.shift(1)">+</button><button onclick="island.undo()" id="undoTime">Deshacer</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><button onclick="island.add(6)">+ Ronda</button><button onclick="island.add(1800)">+ 30 min</button><button onclick="island.add(3600)">+ 1 h</button><button class="active" onclick="island.open()">Pantalla de jugadores ↗</button></div>
+<details><summary>Ajustar o reiniciar el reloj</summary>
+<label>Día <input type="number" min="1" max="99999" value="1" id="dayEdit" style="width:7em;height:38px"></label>
+<label>Hora <input type="time" step="1" id="timeEdit" value="10:00:00" style="width:12em;height:38px"></label>
+<button onclick="island.setTime()">Aplicar hora</button> <button onclick="island.reset()">Reiniciar · Día 1, 10:00</button>
+<small>Ambos ajustes pueden deshacerse. Las notas y los contadores se conservan.</small></details><small id="clockInfo"></small>
+<details id="sunTable"><summary>Visibilidad por hora <span id="sunNow"></span></summary>
+<table><thead><tr><th>Hora</th><th>Exterior</th><th>Junto a ventana</th><th>Interior cerrado</th></tr></thead>
+<tbody>
+<tr id="sun0"><td>05:30–06:00<br>Alba</td><td>Tenue</td><td>Tenue*</td><td>Oscuridad</td></tr>
+<tr id="sun1"><td>06:00–18:00<br>Día</td><td>Brillante</td><td>Brillante*</td><td>Oscuridad</td></tr>
+<tr id="sun2"><td>18:00–18:30<br>Crepúsculo</td><td>Tenue</td><td>Tenue*</td><td>Oscuridad</td></tr>
+<tr id="sun3"><td>18:30–05:30<br>Noche</td><td>Oscuridad</td><td>Oscuridad</td><td>Oscuridad</td></tr>
+</tbody></table>
+<p><small>* Orientación sin otras fuentes de luz. Los 30 minutos de penumbra son una convención de mesa. Ajusta la luz según la abertura, la distancia y las sombras. Una luna llena excepcionalmente luminosa puede dar luz tenue.</small></p>
+<p><b>En las cuevas</b> · Comprueba la luz donde está el objetivo. La entrada puede recibir sol mientras el túnel está oscuro. Si la aventura indica luz tenue por hongos, úsala incluso de noche. Las antorchas y lámparas iluminan según su alcance.</p>
+<h3>Percepción pasiva visual</h3>
+<table><thead><tr><th>PJ</th><th>Brillante</th><th>Tenue</th><th>Oscuridad</th></tr></thead>
+<tbody><tr><td>Pícaro</td><td>12</td><td>7</td><td>No ve</td></tr>
+<tr><td>Paladín</td><td>11</td><td>6</td><td>No ve</td></tr>
+<tr><td>Elowen</td><td>14</td><td>14</td><td>9</td></tr>
+<tr><td>Guerrero</td><td>13</td><td>13</td><td>8</td></tr></tbody></table>
+<p>Hasta 60 pies, Elowen y el guerrero ven la oscuridad normal en grises como luz tenue. Más allá usan las reglas de visión normal. La penumbra impone desventaja en Percepción visual (−5 a la pasiva), sin penalizar el oído ni los ataques por sí sola.</p></details>
+<details><summary>Tiempo de aventura y mareas</summary><p>El reloj solo cambia cuando lo ajustas. Una ronda completa dura 6 segundos. Como orientación, dedica 1 minuto a mirar alrededor, 10 a revisar una habitación y 30 a registrarla a fondo. Si varios PJ actúan a la vez, cuenta solo la tarea más larga. Un descanso corto ocupa al menos 1 hora y uno largo normalmente 8.<br><br>Marea baja de 00:00 a 06:00 y de 12:00 a 18:00. Alta de 06:00 a 12:00 y de 18:00 a 00:00. Con marea alta se inunda el acceso a las cuevas. Con baja aparece el paso a pie.<br><br>Mueve la ventana de jugadores al segundo monitor. Mantén abierta esta página para actualizarla. El día 1 es el día de referencia de esta sesión.</p></details>
+</section>
+<section style="padding:14px;background:#1b2b35;border-radius:14px;margin:12px 0">
+<h3 style="margin:0 0 12px">♫ Música de la mesa</h3>
+<select id="piece" aria-label="Escenario musical" style="width:100%"></select>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"><button class="active" id="listen">Reproducir</button><button id="battle">⚔ Combate</button><button id="midi">Descargar MIDI</button></div>
+<label>Volumen <input style="width:60%" id="gain" type="range" min="0" max="100" value="28"></label>
+<div id="ytPanel"></div><details><summary>Personalizar YouTube <span>Sailor Moon · Utena</span></summary>
+<div style="padding:0 15px 15px"><small>Las versiones recomendadas están en el selector musical. Puedes sustituirlas pegando un enlace aquí. Deja el campo vacío para recuperar la versión recomendada.</small>
+<div id="ytSongs"></div><small id="ytNotice" role="status"></small></div></details>
+<small id="playing" aria-live="polite">En silencio · Selecciona un ambiente y pulsa Reproducir.</small>
+</section>
+<script>
+const music=(()=>{
+const $=id=>document.getElementById(id)
+const pieces=[
+ ['Costa · Veleros al alba',76,50,0,[0,4,5,3,1,5,3,4],[4,6,8,7,5,4,2,3],46],
+ ['Refugio · Lumbre en el puerto',82,48,0,[0,3,0,5,1,4,3,0],[7,4,5,2,4,3,1,0],24],
+ ['Caminos · Huellas entre pinos',90,55,0,[0,1,3,4,5,2,3,0],[2,4,7,6,4,8,7,5],73],
+ ['Cuevas · Jardín de esporas',62,50,1,[0,5,3,1,0,6,3,4],[7,8,4,2,1,5,4,0],11],
+ ['Bajo el agua · Corriente azul',58,48,1,[0,3,5,6,3,1,5,0],[9,7,6,4,2,1,4,5],89],
+ ['Pecio · La cubierta vacía',68,52,1,[0,4,5,2,3,0,1,4],[4,1,2,0,7,5,3,1],42],
+ ['Observatorio · Agujas de cristal',74,53,1,[0,2,6,3,5,0,4,6],[4,7,9,8,6,5,2,4],10],
+ ['Noche · Guardia junto al fuego',60,50,0,[5,3,0,2,5,1,4,0],[5,4,2,4,1,0,2,0],0],
+ ['Sueño · Islas suspendidas',55,48,0,[3,2,5,0,3,6,1,4],[9,6,7,4,8,5,4,2],8],
+ ['Magia · El umbral de plata',84,51,0,[0,2,3,5,1,3,4,0],[7,9,11,8,5,7,6,4],9],
+ ['Combate · La guardia del alba',152,50,1,[0,0,5,6,3,5,1,4],[0,4,2,5,7,6,4,1],61]]
+const pick=$('piece'),fight=pieces.length-1
+pieces.push(['Luna · El lago de plata'],['Vals · El jardín de los duelos'])
+const tracks=['music-80s-acaae61d3a51.wav','Lago.wav','Jardin.wav'].map(src=>new Audio(src))
+pick.innerHTML=pieces.map(([title],i)=>'<option value="'+i+'">'+title+'</option>').join('')
+function score(i){
+ const [,bpm,base,minor,chords,mel]=pieces[i],fast=i===fight,scale=minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],notes=[]
+ const key=n=>base+scale[(n%7+7)%7]+12*Math.floor(n/7)
+ for(let bar=0;bar<32;bar++){
+ const part=bar>>3,r=chords[(bar+(part===2?3:0))%8],at=bar*4
+ const play=(t,d,n,ch,v)=>notes.push([at+t,Math.min(4-t,d),key(n),ch,v])
+ play(0,fast?.8:3.85,r-7,1,61)
+ if(fast){for(let j=1;j<8;j++)play(j/2,.36,r-7+(j%3===0?4:0),1,j%2?54:69)}
+ else if(bar%2===0)play(2,1.8,r-3,1,38)
+ for(const x of [0,2,4])play(0,fast?1.4:3.9,r+x,2,fast?39:28)
+ const pattern=fast?[0,4,2,7,4,2,5,4]:[[0,4,7,2],[0,2,4,7],[7,4,2,4],[0,4,2,9]][i%4]
+ pattern.forEach((v,j)=>{if(fast||i===9||j!==3||bar%2)play(j*4/pattern.length,fast?.38:1.55,r+v,3,fast?60:43)})
+ const phrase=fast?[0,.75,1,1.5,2,2.5,3.5]:[[0,1.5,2.5],[.5,2],[0,1,3],[0,2.5]][(bar+i)%4]
+ if(fast||bar%8!==7)phrase.forEach((t,j)=>{
+ const degree=mel[(bar*3+j+(part===1?2:0))%8]+7+(part===2?2:0)
+ play(t,(phrase[j+1]??4)-t-.08,j===0&&bar%4===0?r+7:degree,0,fast?84:57)
+ })
+ if(fast)for(let j=0;j<8;j++)notes.push([at+j/2,.15,j%4===0?36:j%2?42:38,9,j%2?41:76])
+ }
+ return {notes:notes.sort((a,b)=>a[0]-b[0]),bpm}
+}
+function midi(i){
+ const {notes,bpm}=score(i),tempo=Math.round(60000000/bpm),ev=[],data=[0,255,81,3,tempo>>16,tempo>>8&255,tempo&255]
+ ;[pieces[i][6],32,48,i===fight?45:46].forEach((p,c)=>data.push(0,192+c,p))
+ for(const [t,d,n,c,v] of notes){ev.push([Math.round(t*480),144+c,n,v],[Math.round((t+d)*480),128+c,n,0])}
+ function delay(n){const a=[n&127];while(n>>=7)a.unshift(128|(n&127));data.push(...a)}
+ let last=0
+ for(const [t,...msg] of ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1])){delay(t-last);last=t;data.push(...msg)}
+ delay(128*480-last);data.push(255,47,0)
+ const l=data.length
+ return new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,l>>>24,l>>16&255,l>>8&255,l&255,...data])
+}
+let anthem=tracks[0]
+anthem.loop=true;anthem.preload='metadata'
+let ctx,master,bus,timer,active=false,previous=0
+function stop(){
+ clearInterval(timer);anthem.pause()
+ if(bus){const old=bus;old.gain.cancelScheduledValues(ctx.currentTime);old.gain.setTargetAtTime(0,ctx.currentTime,.075);setTimeout(()=>old.disconnect(),600);bus=null}
+ active=false;$('listen').textContent='Reproducir';$('playing').textContent='En silencio'
+}
+function start(){
+ stop()
+ if(+pick.value>=fight){
+ anthem=tracks[+pick.value-fight];anthem.loop=true;anthem.volume=+$('gain').value/100;anthem.currentTime=0;active=true
+ $('listen').textContent='Detener';$('playing').textContent='En bucle · '+pieces[+pick.value][0]
+ anthem.play().catch(err=>{if(err.name!=='AbortError'&&+pick.value>=fight){stop();$('playing').textContent='No se pudo reproducir el WAV. Comprueba que esté junto al index.html.'}})
+ return
+ }
+ if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination)}
+ ctx.resume();master.gain.value=+$('gain').value/100
+ const i=+pick.value,fast=i===fight,{notes,bpm}=score(i),beat=60/bpm
+ bus=ctx.createGain();bus.connect(master);bus.gain.setValueAtTime(0,ctx.currentTime);bus.gain.linearRampToValueAtTime(1,ctx.currentTime+.4)
+ let pos=0,origin=ctx.currentTime+.06
+ function voice(t,d,n,c,v){
+ const drum=c===9,soft=c===2,pluck=c===3||(!c&&[0,1,3,6,7,8,9].includes(i))
+ const osc=ctx.createOscillator(),env=ctx.createGain(),freq=440*2**((n-69)/12)
+ osc.type=drum&&n!==36?'triangle':c===1||fast&&c!==9||!c&&[1,2,5].includes(i)?'triangle':'sine'
+ osc.frequency.setValueAtTime(drum?(n===36?145:n===38?340:7600):freq,t)
+ if(drum)osc.frequency.exponentialRampToValueAtTime(n===36?43:n===38?112:4200,t+.085)
+ const peak=v/127*(drum?(n===42?.025:.23):soft?.115:c===1?.22:.18),attack=drum?.003:soft?.18:pluck?.008:.034,end=t+d+(drum?.04:fast?.08:pluck?.55:.32)
+ env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(peak,t+attack)
+ if(!pluck&&!drum)env.gain.linearRampToValueAtTime(peak*.76,t+Math.max(attack,d*.9))
+ env.gain.exponentialRampToValueAtTime(.0001,end)
+ osc.connect(env);env.connect(bus);osc.start(t);osc.stop(end+.02)
+ }
+ function queue(){
+ if(ctx.currentTime-origin>128*beat){origin=ctx.currentTime;pos=0}
+ while(origin+notes[pos][0]*beat<ctx.currentTime+1.6){
+ const [b,d,n,c,v]=notes[pos++],t=origin+b*beat
+ if(t>=ctx.currentTime-.02)voice(t,d*beat,n,c,v)
+ if(pos===notes.length){pos=0;origin+=128*beat}
+ }}
+ queue();timer=setInterval(queue,150);active=true;$('listen').textContent='Detener';$('playing').textContent='En bucle · '+pieces[i][0]
+}
+const external=()=>+pick.value>=pieces.length
+const sources=[]
+function piecesTitle(j){return favorites[j].join(" · ")}
+function mode(){
+ const panel=$('ytPanel')
+ panel.replaceChildren()
+ $('midi').hidden=external()
+ $('listen').hidden=external()
+ $('gain').parentElement.hidden=external()
+ if(external()){
+ stop();previous=+pick.value
+ const j=previous-pieces.length,u=new URL(sources[j].href)
+ const list=u.pathname==='/playlist',key=list?u.searchParams.get('list'):u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')
+ const ok=key&&/^[a-zA-Z0-9_-]+$/.test(key)
+ if(ok){
+ const frame=document.createElement('iframe')
+ frame.title=piecesTitle(j)
+ frame.referrerPolicy='strict-origin-when-cross-origin'
+ frame.allow='encrypted-media; picture-in-picture; fullscreen'
+ frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;min-height:210px;border:0;border-radius:12px;margin:12px auto'
+ frame.src='https://www.youtube-nocookie.com/embed/'+(list?'videoseries?list='+key:key+'?playlist='+key)+'&loop=1&playsinline=1'
+ panel.appendChild(frame)
+ }
+ $('playing').textContent=!ok?'Comprueba el enlace guardado.':location.protocol==='file:'?'Si aparece el error 153, abre el index.html del director con Live Server.':'Usa el botón de reproducción y el volumen del vídeo. Al cambiar de tema se cierra el reproductor.'
+ const link=document.createElement('a')
+ link.href=ok?'https://www.youtube.com/'+(list?'playlist?list=':'watch?v=')+key:sources[j].href
+ link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver en YouTube si no se reproduce ↗'
+ $('playing').appendChild(link)
+ $('battle').textContent='⚔ Combate'
+ return
+ }
+ $('listen').textContent=active?'Detener':'Reproducir'
+ if(!active)$('playing').textContent='En silencio'
+$("midi").textContent=+pick.value>=fight?"Descargar WAV":"Descargar MIDI";if(+pick.value!==fight)previous=+pick.value;$('battle').textContent=+pick.value===fight?'↩ Volver al ambiente':'⚔ Combate'}
+$('listen').onclick=()=>external()?mode():active?stop():start()
+$('battle').onclick=()=>{pick.value=+pick.value===fight?previous:fight;mode();if(!external())start()}
+pick.onchange=()=>{mode();if(active)start()}
+$('gain').oninput=()=>{anthem.volume=+$('gain').value/100;if(master)master.gain.setTargetAtTime(+$('gain').value/100,ctx.currentTime,.04)}
+$('midi').onclick=()=>{const a=document.createElement('a');if(+pick.value>=fight){a.href=tracks[+pick.value-fight].src;a.download=pieces[+pick.value][0]+'.wav';a.click();return}a.href=URL.createObjectURL(new Blob([midi(+pick.value)],{type:'audio/midi'}));a.download=pieces[+pick.value][0]+'.mid';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+const videoIds=['s3d8L3JaqFM','3SECkQfS5G8','puMu2Y7dPe4']
+const favorites=[['Sailor Moon','Moonlight Densetsu'],['Utena','Rinbu Revolution'],['Sailor Moon','Star Locket Melody']]
+function validSong(str){
+ try{const u=new URL(str);return u.protocol==='https:'&&['music.youtube.com','youtube.com','www.youtube.com','youtu.be','m.youtube.com'].includes(u.hostname)&&!u.username&&!u.password&& (u.hostname==='youtu.be'?u.pathname.length>1:u.pathname==='/watch'&&u.searchParams.has('v')||u.pathname==='/playlist'&&u.searchParams.has('list'))}catch{return false}
+}
+favorites.forEach(([series,title],j)=>{
+ const option=document.createElement('option')
+ option.value=pieces.length+j;pick.appendChild(option)
+ const box=document.createElement('div'),key='island.yt.'+j
+ box.innerHTML='<h3>'+series+' · '+title+'</h3><a target="_blank" rel="noopener noreferrer"></a><input type="url" aria-label="Enlace de '+series+'" placeholder="Pega el enlace de Compartir" style="box-sizing:border-box;width:100%;height:auto;padding:10px;margin:6px 0"><button>Guardar enlace</button>'
+ $('ytSongs').appendChild(box)
+ const a=box.querySelector('a'),input=box.querySelector('input')
+ function display(url){
+ const ok=validSong(url)
+ input.value=ok?url:''
+ a.href=ok?url:'https://music.youtube.com/watch?v='+videoIds[j];sources[j]=a;option.textContent=series+' · '+title+' · '+(ok?'Mi versión':['Ru’s Piano','iTSO','Caja de música'][j])
+ a.textContent='Mostrar en el reproductor'
+ }
+ try{display(localStorage.getItem(key))}catch{display('')}
+ a.onclick=ev=>{ev.preventDefault();pick.value=pieces.length+j;mode()}
+ box.querySelector('button').onclick=()=>{
+ const url=input.value.trim()
+ if(url&&!validSong(url)){$('ytNotice').textContent='Usa un enlace de canción o lista de YouTube Music o YouTube.';return}
+ display(url)
+ if(+pick.value===pieces.length+j)mode()
+ try{localStorage.setItem(key,url);$('ytNotice').textContent=series+(url?' · Guardado en este navegador.':' · Versión recomendada restaurada.')}catch{$('ytNotice').textContent='Enlace disponible solo durante esta sesión.'}
+ }
+})
+return {midi,score,pieces}
+})()
+</script>
 <nav></nav>
 <input type=search placeholder="Buscar en todo · sorpresa, arpia, 0 PG…" aria-label="Buscar en toda la pantalla">
 <main></main>
@@ -36,7 +237,7 @@ const book=[
 ['Caídas al suelo o al agua','Agua · 2024','<b>1. ¿Puede evitar la caída?</b> Si una trampa o efecto indica una salvación, sigue su texto. No hay una tirada automática de Acrobacias para reducir el daño en tierra. Si hay una cornisa al alcance, puedes permitir que intente agarrarse. Decide la CD según la situación. Es una decisión del DM.<br><br><b>2. Mide la caída vertical.</b> Al aterrizar, tira 1d6 de daño contundente por cada 10 pies completos, hasta 20d6.<br><br></p><table class="dc"><thead><tr><th>Altura en pies</th><th>Daño</th><th>Ejemplo</th></tr></thead><tbody><tr><td>0–9</td><td>0</td><td>Desnivel bajo</td></tr><tr><td>10–19</td><td>1d6</td><td>Tejado a 15 pies</td></tr><tr><td>20–29</td><td>2d6</td><td>Kobold a 25 pies</td></tr><tr><td>30–39</td><td>3d6</td><td>Mástil a 30 pies</td></tr><tr><td>50–59</td><td>5d6</td><td>Risco a 50 pies</td></tr><tr><td>200 o más</td><td>20d6</td><td>Daño máximo en dados</td></tr></tbody></table><p><br><b>3. ¿Cae al agua u otro líquido?</b> Puede gastar su reacción para entrar de cabeza o de pies. Prueba de Fuerza (Atletismo) o Destreza (Acrobacias), CD 15. Si tiene éxito, divide el daño entre dos y redondea hacia abajo. Si falla o no usa su reacción, recibe el daño completo.<br><br><b>4. Resuelve el impacto.</b> Si recibe daño de la caída, queda derribado. Si lo evita por completo, la caída no lo derriba. Comprueba concentración y, si llega a 0 PG, muerte instantánea por daño sobrante.<br><br><b>Ejemplo del pecio.</b> El pícaro cae 30 pies al mar. Gasta su reacción y saca 10 + 5 en Acrobacias. Los 3d6 suman 11. Recibe 5 de daño y queda derribado.<br><br><b>En vuelo.</b> Un kobold alado cae si queda derribado, no puede moverse o su velocidad baja a 0, salvo que pueda mantenerse suspendido o un efecto lo impida. Recibir daño sin más no lo hace caer.'],
 ['Asfixia y buceo · Pulpo de las cuevas','Contador','<b>Antes de sumergirse</b> · Señala dónde pueden respirar y cuánto deben nadar para volver. Si pueden respirar bajo el agua, no actives su contador.<br><br><b>Aguantar la respiración</b> · 1 + modificador de Constitución en minutos, con un mínimo de 30 segundos. Cada minuto son 10 rondas. Si se agota el aire o empiezan a ahogarse directamente, sobreviven tantas rondas como su modificador de Constitución, mínimo una.[AIRE]<b>Al agotarse el margen</b> · Al inicio del siguiente turno del PJ cae a 0 PG y empieza a morir. No puede recuperar PG ni estabilizarse hasta respirar de nuevo. Sacarlo al aire no cura sus heridas. Si sigue a 0 PG, estabilízalo o cúralo.<br><br><b>Ejemplo</b> · Elowen lleva 90 segundos buceando. Le quedan 5 rondas de aire y luego 1 de margen. Que el pulpo lo agarre o golpee no vacía su reserva por sí solo.'],
 ['Terreno difícil y agua','Movimiento','Cada pie de terreno difícil cuesta 2 pies. Con 30 pies recorres 15. En cuadrícula, cada casilla de 5 cuesta 10. Nadar o trepar sin la velocidad adecuada añade otro pie por pie recorrido. Respirar bajo el agua no da velocidad de nado.'],
-['Luz y oscuridad','Visión','Luz tenue da desventaja a Percepción basada en la vista. En oscuridad no se ve sin un sentido adecuado. Elowen y el guerrero ven hasta 60 pies en oscuridad como en luz tenue, sin distinguir colores. Pregunta quién lleva la luz.'],
+['Luz y oscuridad','Visión','Consulta la tabla de visibilidad por hora bajo el reloj para interiores, exteriores y Percepción pasiva visual.<br><br>Luz tenue da desventaja a Percepción basada en la vista. En oscuridad no se ve sin un sentido adecuado. Elowen y el guerrero ven hasta 60 pies en oscuridad como en luz tenue, sin distinguir colores. Pregunta quién lleva la luz.'],
 ['Descanso corto y largo · Dados de golpe','2014','<b>Descanso corto (1 hora o más)</b> · Al terminar puedes gastar dados de golpe para recuperar PG. No recuperas dados. Tira uno cada vez, suma el modificador de Constitución y recupera ese resultado en PG sin superar tu máximo. Decide después si gastas otro.<br><br><b>Nivel 1 · Un dado por PJ</b><br>Pícaro y Elowen · 1d8 + 1<br>Paladín y guerrero · 1d10 + 2<br><br><b>Ejemplo</b> · Elowen está a 3/9 PG. Tira un 4 y suma 1. Queda a 8/9 PG y con 0/1 dados. Otro descanso corto no le permite repetir esa curación. El guerrero sí puede recuperar Tomar Aliento aunque no le queden dados.<br><br><b>Descanso largo</b> · Normalmente 8 horas. Hay que empezar con al menos 1 PG y solo se obtiene el beneficio una vez cada 24 horas. Se recuperan todos los PG y hasta la mitad del total de dados de golpe, redondeando hacia abajo, mínimo uno. A niveles 1, 2 y 3 se recupera un dado gastado. A nivel 4 se recuperan hasta dos.'],
 ['Reglas de esta mesa','Caja 2022','Usamos la aventura y las fichas de 2022 con las reglas de quinta edición de 2014. Si el encuentro indica una CD, una tirada o un efecto especial, sigue ese texto. Elowen Astralion usa la adaptación local de 2014 con dominio de la Vida. Los otros tres PJ y los monstruos conservan las fichas de la caja.<br><br><b>Dos excepciones de 2024</b> · La sorpresa impone desventaja en iniciativa y caer al agua permite gastar la reacción para intentar reducir el daño. Se aplican a ambos bandos.'],
 ],
@@ -57,6 +258,7 @@ const book=[
 ],
 [
 ['Antes de desembarcar','Variante','En tus notas traducidas hay un inicio alternativo con combate aéreo de dragones y naufragio. Si lo eliges, pregunta qué intenta salvar cada PJ. Deja que esas decisiones influyan en lo que encuentran en la playa.'],
+['A2 · Casa del cabrestante','Retiro del Dragón','Los habitantes transportan provisiones entre los barcos y el retiro. La palanca libera el freno y la plataforma cae hasta el agua, 50 pies más abajo, donde queda flotando. La subida requiere una acción por cada 10 pies. Un solo PJ con una acción por turno tarda 5 rondas (30 segundos). El texto no exige tirada.<br><br><b>Ideas opcionales</b> · Subir a un herido desde una barca o izar un cofre recuperado del pecio. Si alguien quiere bajar encima, avisa de que la palanca suelta la plataforma de golpe.'],
 ['A quién acudir en el refugio','Tus notas','Runara conecta los zombis con el pecio. Tarak puede hablar de los micónidos y las setas corazón. Varnoth aporta historias sobre naufragios. Myla facilita equipo. Blepp aporta humor y puede protagonizar el encuentro nocturno opcional. Presenta a quien responda a la pregunta del grupo.'],
 ['Emboscada de kobolds renegados','Sorpresa','Comprueba primero la condición de detección que marque el encuentro. Usa las pasivas de arriba si procede. Describe en privado a quien detecte algo el roce de una piedra o una sombra. ¿Avisa a tiempo? Decide quién sigue desprevenido cuando empieza la pelea y aplica desventaja a su iniciativa.'],
 ['Pulpo gigante en las cuevas','Combate acuático','Si usas el pulpo gigante de 2014, aplica primero cualquier ajuste del encuentro. Busca «asfixia» para abrir el contador.<br><br><b>Tentáculos</b> · +5 al ataque, alcance 15 pies. Impacto de 2d6 + 3 contundente. La víctima queda agarrada y apresada. Velocidad 0, desventaja en ataques y salvaciones de Destreza. Los ataques contra ella tienen ventaja. El pulpo no puede atacar a otro con los tentáculos mientras la retiene.<br><br><b>Escapar</b> · Acción para tirar Atletismo o Acrobacias CD 16. Es una prueba, no una salvación. Apresado por sí solo no impone desventaja en ella. Pícaro y guerrero pueden usar Acrobacias +5, paladín Atletismo +5 y Elowen Acrobacias +3.<br><br><b>Tinta</b> · Bajo el agua cubre 20 pies de radio durante 1 minuto salvo corriente fuerte. Bloquea la visión, incluso con visión en la oscuridad. Puede Correr como acción adicional tras soltarla. Recupera la tinta con un descanso corto o largo.'],
@@ -129,4 +331,60 @@ main.innerHTML=out||'<aside>Sin resultados. Prueba con «daño», «kobolds» o 
 if(get('#notes'))get('#notes').value=state.notes[tab]||''
 }
 search.oninput=show;show()
+</script><script>
+const island=(()=>{
+let now=36000,history=[],win=null
+const id=x=>document.getElementById(x),pad=n=>String(n).padStart(2,'0')
+try{const n=Number(localStorage.getItem('isla.clock.v1')??36000);if(Number.isSafeInteger(n)&&n>=0)now=n}catch{}
+function view(t){
+ const hour=Math.floor(t/3600)%24,block=Math.floor(hour/6),light=block===1||block===2
+ const clock=pad(hour)+':'+pad(Math.floor(t/60)%60)+(t%60?':'+pad(t%60):'')
+ const hours=t/3600%24,phase=hours>=5.5&&hours<6?'Alba':hours>=18&&hours<18.5?'Crepúsculo':['Madrugada','Mañana','Tarde','Noche'][block]
+ const next=['06:00','12:00','18:00','00:00'][block]
+ const tide=block%2?'alta':'baja'
+ return '<div class="phase">Día '+(1+Math.floor(t/86400))+' · '+phase+' · '+(light?'☀ Sol sobre el horizonte':'☾ Sin sol')+'</div><div class="hour" style="font-variant-numeric:tabular-nums">'+clock+'</div><div class="tide">Marea '+tide+'</div><div class="next">A las '+next+' · Marea '+(block%2?'baja':'alta')+' · '+(light?'Ocaso 18:00':'Amanecer 06:00')+'</div>'
+}
+function paint(d,t){
+ const h=t/3600%24,night=h<5.5||h>=18.5,dusk=!night&&(h<6||h>=18),y=Math.floor(h/6)%2?440:492
+ const colors=night?['#09132d','#405279','#254466','#071829','#cdeafb']:dusk?['#402849','#f29b69','#914f60','#231f39','#ffe3aa']:h<12?['#449ad5','#fff1c9','#2697b1','#103c50','#fffac2']:h<16?['#277fc8','#c7f5ff','#137eac','#12384c','#fffed9']:['#587eae','#ffb674','#386886','#222e45','#ffe195']
+ const [a,b,c,k,g]=colors, sx=night?980:h<12?140+(h-6)*17:960+(h-12)*15
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ d.querySelector('svg').innerHTML=`<defs>
+ <linearGradient id="skyline" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="${c}"/><stop offset="1" stop-color="${k}"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="${g}" stop-opacity=".42"/><stop offset="1" stop-color="${g}" stop-opacity="0"/></radialGradient>
+ <mask id="moon"><circle r="35" fill="white"/><circle cx="15" cy="-9" r="32" fill="black"/></mask></defs>
+ <rect width="1200" height="600" fill="url(#skyline)"/>
+ ${night?repeat(35,i=>'<circle cx="'+i*173%1200+'" cy="'+(18+i*i*31%340)+'" r="1.25" fill="white" opacity=".58"/>'):""}
+ <g transform="translate(${sx} ${night?130:dusk?355:330-226*Math.sin(Math.PI*(h-6)/12)})"><circle r="145" fill="url(#halo)"/><circle r="35" fill="${g}" mask="${night?'url(#moon)':'none'}"/></g>
+ <path fill="${k}" opacity=".28" d="M0 335Q68 310 133 353T325 402L465 450H765L941 418Q1020 412 1084 371T1200 349V526H0Z"/>
+ <rect y="${y}" width="1200" height="220" fill="url(#water)"/>
+ <path d="M0 ${y}h1200" stroke="${g}" opacity=".32"/>
+ ${repeat(10,i=>'<rect x="'+(sx-23+i%3*8-i*2)+'" y="'+(y+6+i*9)+'" width="'+(39-i%4*7+i*3)+'" height="2" rx="1" fill="'+g+'" opacity="'+(.43-i*.035)+'"/>')}
+ <path fill="${k}" opacity=".85" d="M0 397L82 423 123 468 212 501 136 514 245 550 350 600H0ZM1200 452L1148 479 1111 524 1012 550 925 600H1200Z"/>`
+}
+function draw(){
+ const m=Math.floor(now/60)%1440,slot=m<330||m>=1110?3:m<360?0:m<1080?1:2
+ id('sunNow').textContent=['Alba · Tenue','Día · Brillante','Crepúsculo · Tenue','Noche · Oscuridad'][slot]
+ for(let j=0;j<4;j++)id('sun'+j).className=j===slot?'current':''
+ id('dayEdit').value=1+Math.floor(now/86400);id('timeEdit').value=new Date(now%86400*1000).toISOString().slice(11,19);id('sky').innerHTML=view(now);id('undoTime').disabled=!history.length
+ if(win&&!win.closed){try{paint(win.document,now);win.document.getElementById('readout').innerHTML=view(now);win.document.body.className=['night','morning','evening','night'][Math.floor(now/21600)%4]}catch{win=null}}
+}
+function update(t){now=t;try{localStorage.setItem('isla.clock.v1',String(now))}catch{id('clockInfo').textContent='No se pudo guardar la hora en este navegador.'}draw()}
+function add(n){if(now+n<0){id('clockInfo').textContent='El día 1 comienza a las 00:00.';return}id('clockInfo').textContent='';history.push(now);update(now+n)}
+function open(){
+ if(win&&!win.closed){win.focus();draw();return}
+ win=window.open('','_blank','popup,width=1000,height=660')
+ if(!win){id('clockInfo').textContent='Permite ventanas emergentes para abrir la pantalla de jugadores.';return}
+ const d=win.document
+ d.title='Isla de los Dragones · Hora y mareas'
+ d.documentElement.lang='es'
+ d.head.insertAdjacentHTML('beforeend','<style>*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100vh;overflow:hidden;color:#fff4db;text-align:center;background:linear-gradient(#0b1529,#254858 72%,#0a2834 72%);font:3.6vmin system-ui}body.morning{background:linear-gradient(#103449,#397988 72%,#123d51 72%)}body.evening{background:linear-gradient(#3a3048,#a15b43 72%,#2c344b 72%)}.hour{font: min(23vmin,18vw) Georgia;margin:2vh 0}.tide{font:8vmin Georgia}.next{margin-top:13vh;color:#ffe1a0}button{position:absolute;right:2vw;top:2vh;background:transparent;color:white;border:0;font-size:4vmin;cursor:pointer}main{width:46vw;box-sizing:border-box;position:relative;text-shadow:0 2px 6px #001523;background:linear-gradient(#071c32cc,#081d31a8);padding:5vh 2vw;border:1px solid #ffdfa577;border-radius:4vmin;box-shadow:0 15px 65px #00132150}main:before{content:"✧  ISLA DE LOS DRAGONES  ✧";font:2.4vmin Georgia;letter-spacing:.18em;color:#ffdda0}.phase{margin-top:4vh}.hour{font-size:min(18vmin,10vw)}.next{margin-top:5vh;font-size:3vmin}.tide{font-size:6vmin}@media(max-aspect-ratio:1/1){main{width:65vw;transform:translateX(-11vw)}}body:fullscreen button{display:none}</style>')
+ d.body.innerHTML='<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"></svg><main id="readout"></main><button title="Pantalla completa">⛶</button>'
+ d.querySelector('button').onclick=()=>d.body.requestFullscreen()
+ draw()
+}
+draw()
+return {open,add,reset:()=>add(36000-now),setTime:()=>{const day=id('dayEdit').valueAsNumber,sec=id('timeEdit').valueAsNumber/1000;if(!Number.isInteger(day)||day<1||day>99999||!Number.isInteger(sec)||sec<0||sec>=86400){id('clockInfo').textContent='Elige un día y una hora válidos.';return}add((day-1)*86400+sec-now)},shift:n=>add(n*Number(id('interval').value)),undo:()=>{if(history.length)update(history.pop())},view}
+})()
 </script></body></html>
