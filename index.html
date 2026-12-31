@@ -10,6 +10,7 @@
 <tr><td>Paladín</td><td>18</td><td>12</td><td>11</td><td>−1</td></tr>
 <tr><td>Elowen</td><td>16</td><td>9</td><td>14</td><td>+3</td></tr>
 <tr><td>Guerrero</td><td>14</td><td>12</td><td>13</td><td>+3</td></tr></table></article>
+<details id="projection"><summary>Galería de jugadores <span>7 ilustraciones</span></summary><div style="padding:12px"><small>Elige una imagen para mostrarla sin texto en el monitor. Pulsa Esc en la ventana de jugadores para volver al reloj.</small><button onclick="island.project(null)">Volver al reloj</button><small id="projectStatus" aria-live="polite"></small><h3>Lugares</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:10px"><button style="padding:5px" onclick="island.project(this)"><img src="galeria/templo.png" alt="" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:6px">A5 · Templo de Bahamut</button><button style="padding:5px" onclick="island.project(this)"><img src="galeria/bosque.png" alt="" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:6px">Sendero del bosque</button><button style="padding:5px" onclick="island.project(this)"><img src="galeria/acantilados.png" alt="" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:6px">Acantilados</button></div><h3>Personajes</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:10px"><button style="padding:5px" onclick="island.project(this)"><img src="galeria/runara.png" alt="" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:6px">Runara</button><button style="padding:5px" onclick="island.project(this)"><img src="galeria/tarak.png" alt="" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:6px">Tarak</button><button style="padding:5px" onclick="island.project(this)"><img src="galeria/varnoth.png" alt="" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:6px">Varnoth</button><button style="padding:5px" onclick="island.project(this)"><img src="galeria/myla.png" alt="" style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:6px">Myla</button></div></div></details>
 <section id="islandClock" style="border:1px solid #edc88855;border-radius:15px;padding:14px;margin-top:12px;background:#192e39">
 <div id="sky" aria-live="polite"></div>
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"><button onclick="island.shift(-1)">−</button><select id="interval" aria-label="Intervalo de tiempo" style="flex:1;min-width:120px"><option value="6">Ronda · 6 s</option><option value="60">1 min</option><option value="300">5 min</option><option selected value="600">10 min</option><option value="1800">30 min</option><option value="3600">1 hora</option><option value="28800">8 horas</option></select><button onclick="island.shift(1)">+</button><button onclick="island.undo()" id="undoTime">Deshacer</button></div>
@@ -43,7 +44,7 @@
 <select id="piece" aria-label="Escenario musical" style="width:100%"></select>
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"><button class="active" id="listen">Reproducir</button><button id="battle">⚔ Combate</button><button id="midi">Descargar MIDI</button></div>
 <label>Volumen <input style="width:60%" id="gain" type="range" min="0" max="100" value="28"></label>
-<div id="ytPanel"></div><details><summary>Personalizar YouTube <span>Sailor Moon · Utena</span></summary>
+<div id="ytPanel"></div><details><summary>Personalizar YouTube <span>Sailor Moon · Utena · Saint Seiya</span></summary>
 <div style="padding:0 15px 15px"><small>Las versiones recomendadas están en el selector musical. Puedes sustituirlas pegando un enlace aquí. Deja el campo vacío para recuperar la versión recomendada.</small>
 <div id="ytSongs"></div><small id="ytNotice" role="status"></small></div></details>
 <small id="playing" aria-live="polite">En silencio · Selecciona un ambiente y pulsa Reproducir.</small>
@@ -180,8 +181,8 @@ $('battle').onclick=()=>{pick.value=+pick.value===fight?previous:fight;mode();if
 pick.onchange=()=>{mode();if(active)start()}
 $('gain').oninput=()=>{anthem.volume=+$('gain').value/100;if(master)master.gain.setTargetAtTime(+$('gain').value/100,ctx.currentTime,.04)}
 $('midi').onclick=()=>{const a=document.createElement('a');if(+pick.value>=fight){a.href=tracks[+pick.value-fight].src;a.download=pieces[+pick.value][0]+'.wav';a.click();return}a.href=URL.createObjectURL(new Blob([midi(+pick.value)],{type:'audio/midi'}));a.download=pieces[+pick.value][0]+'.mid';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
-const videoIds=['s3d8L3JaqFM','3SECkQfS5G8','puMu2Y7dPe4']
-const favorites=[['Sailor Moon','Moonlight Densetsu'],['Utena','Rinbu Revolution'],['Sailor Moon','Star Locket Melody']]
+const videoIds=['s3d8L3JaqFM','3SECkQfS5G8','puMu2Y7dPe4','u_un5AEIv1I','b6PlqAru4Lg']
+const favorites=[['Sailor Moon','Moonlight Densetsu'],['Utena','Rinbu Revolution'],['Sailor Moon','Star Locket Melody'],['Utena','The Sunlit Garden'],['Saint Seiya','Pegasus Fantasy']]
 function validSong(str){
  try{const u=new URL(str);return u.protocol==='https:'&&['music.youtube.com','youtube.com','www.youtube.com','youtu.be','m.youtube.com'].includes(u.hostname)&&!u.username&&!u.password&& (u.hostname==='youtu.be'?u.pathname.length>1:u.pathname==='/watch'&&u.searchParams.has('v')||u.pathname==='/playlist'&&u.searchParams.has('list'))}catch{return false}
 }
@@ -195,7 +196,7 @@ favorites.forEach(([series,title],j)=>{
  function display(url){
  const ok=validSong(url)
  input.value=ok?url:''
- a.href=ok?url:'https://music.youtube.com/watch?v='+videoIds[j];sources[j]=a;option.textContent=series+' · '+title+' · '+(ok?'Mi versión':['Ru’s Piano','iTSO','Caja de música'][j])
+ a.href=ok?url:'https://music.youtube.com/watch?v='+videoIds[j];sources[j]=a;option.textContent=series+' · '+title+' · '+(ok?'Mi versión':['Ru’s Piano','iTSO','Caja de música','Piano','Piano de combate'][j])
  a.textContent='Mostrar en el reproductor'
  }
  try{display(localStorage.getItem(key))}catch{display('')}
@@ -380,11 +381,25 @@ function open(){
  d.title='Isla de los Dragones · Hora y mareas'
  d.documentElement.lang='es'
  d.head.insertAdjacentHTML('beforeend','<style>*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100vh;overflow:hidden;color:#fff4db;text-align:center;background:linear-gradient(#0b1529,#254858 72%,#0a2834 72%);font:3.6vmin system-ui}body.morning{background:linear-gradient(#103449,#397988 72%,#123d51 72%)}body.evening{background:linear-gradient(#3a3048,#a15b43 72%,#2c344b 72%)}.hour{font: min(23vmin,18vw) Georgia;margin:2vh 0}.tide{font:8vmin Georgia}.next{margin-top:13vh;color:#ffe1a0}button{position:absolute;right:2vw;top:2vh;background:transparent;color:white;border:0;font-size:4vmin;cursor:pointer}main{width:46vw;box-sizing:border-box;position:relative;text-shadow:0 2px 6px #001523;background:linear-gradient(#071c32cc,#081d31a8);padding:5vh 2vw;border:1px solid #ffdfa577;border-radius:4vmin;box-shadow:0 15px 65px #00132150}main:before{content:"✧  ISLA DE LOS DRAGONES  ✧";font:2.4vmin Georgia;letter-spacing:.18em;color:#ffdda0}.phase{margin-top:4vh}.hour{font-size:min(18vmin,10vw)}.next{margin-top:5vh;font-size:3vmin}.tide{font-size:6vmin}@media(max-aspect-ratio:1/1){main{width:65vw;transform:translateX(-11vw)}}body:fullscreen button{display:none}</style>')
- d.body.innerHTML='<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"></svg><main id="readout"></main><button title="Pantalla completa">⛶</button>'
+ d.body.innerHTML='<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"></svg><main id="readout"></main><img id="sceneArt" hidden alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#08121b"><button title="Pantalla completa">⛶</button>'
+ d.onkeydown=e=>{if(e.key==='Escape')project(null)}
  d.querySelector('button').onclick=()=>d.body.requestFullscreen()
  draw()
 }
 draw()
-return {open,add,reset:()=>add(36000-now),setTime:()=>{const day=id('dayEdit').valueAsNumber,sec=id('timeEdit').valueAsNumber/1000;if(!Number.isInteger(day)||day<1||day>99999||!Number.isInteger(sec)||sec<0||sec>=86400){id('clockInfo').textContent='Elige un día y una hora válidos.';return}add((day-1)*86400+sec-now)},shift:n=>add(n*Number(id('interval').value)),undo:()=>{if(history.length)update(history.pop())},view}
+function project(btn){
+ if(!win||win.closed)open()
+ const status=id('projectStatus')
+ if(!win||win.closed){status.textContent='Permite ventanas emergentes para mostrar la imagen.';return}
+ const img=win.document.getElementById('sceneArt')
+ img.onload=img.onerror=null
+ if(!btn){img.hidden=true;img.removeAttribute('src');status.textContent='Mostrando el reloj';return}
+ status.textContent='Cargando…'
+ img.onload=()=>{img.hidden=false;status.textContent='En pantalla · '+btn.textContent}
+ img.onerror=()=>{img.hidden=true;status.textContent='No se encontró la imagen en la carpeta galeria.'}
+ img.src=btn.querySelector('img').src
+ if(img.complete&&img.naturalWidth)img.onload()
+}
+return {open,project,add,reset:()=>add(36000-now),setTime:()=>{const day=id('dayEdit').valueAsNumber,sec=id('timeEdit').valueAsNumber/1000;if(!Number.isInteger(day)||day<1||day>99999||!Number.isInteger(sec)||sec<0||sec>=86400){id('clockInfo').textContent='Elige un día y una hora válidos.';return}add((day-1)*86400+sec-now)},shift:n=>add(n*Number(id('interval').value)),undo:()=>{if(history.length)update(history.pop())},view}
 })()
 </script></body></html>
